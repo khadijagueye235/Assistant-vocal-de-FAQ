@@ -1,5 +1,7 @@
 """Recherche par embeddings : lecture de la FAQ (rapide) et moteur (charge un modèle)."""
 
+from types import SimpleNamespace
+
 import pytest
 
 from src.search import EntreeFAQ, MoteurRecherche, charger_faq, charger_moteur, normaliser_requete
@@ -38,6 +40,31 @@ def test_chaque_question_se_retrouve_dans_le_top3(moteur):
     for entree in moteur.faq:
         ids = [r.entree.id for r in moteur.classer(entree.question_recherche, k=3)]
         assert entree.id in ids, f"n°{entree.id} absente du top 3 : {ids}"
+
+
+@pytest.mark.modele
+def test_les_questions_officielles_lues_telles_quelles_sont_retrouvees(moteur):
+    """Une question affichée et lue mot pour mot doit être retrouvée.
+
+    Le jeu de test a révélé ce cas : l'index ne contenait plus le texte officiel
+    des questions reformulées. Tolérance d'un échec : la n°9 (vérifier son
+    profil pour envoyer en ligne) reste au coude à coude avec la n°1.
+    """
+    rates = [e.id for e in moteur.faq if moteur.chercher(e.question).entree.id != e.id]
+    assert len(rates) <= 1, f"questions officielles non retrouvées : {rates}"
+    for entree in moteur.faq:
+        ids = [r.entree.id for r in moteur.classer(entree.question, k=2)]
+        assert entree.id in ids, f"n°{entree.id} absente du top 2 : {ids}"
+
+
+def test_texte_indexe_garde_la_question_officielle():
+    entree = SimpleNamespace(question="Q ?", question_recherche="Reformulée ?", reponse="R.")
+    avec = SimpleNamespace(avec_reponse=True)
+    assert MoteurRecherche._texte_indexe(avec, entree) == "Q ? Reformulée ? R."
+    identique = SimpleNamespace(question="Q ?", question_recherche="Q ?", reponse="R.")
+    assert MoteurRecherche._texte_indexe(avec, identique) == "Q ? R."
+    sans = SimpleNamespace(avec_reponse=False)
+    assert MoteurRecherche._texte_indexe(sans, entree) == "Q ? Reformulée ?"
 
 
 @pytest.mark.modele

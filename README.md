@@ -18,7 +18,7 @@ Projet du cours *IA Voix et Vidéo*. Il n'est pas affilié à Western Union.
 flowchart LR
     A[Question orale] --> B["ASR<br/>faster-whisper small<br/>+ VAD + vocabulaire métier"]
     B --> C["Recherche<br/>embeddings multilingual-e5-small<br/>similarité cosinus"]
-    C --> D{"score ≥ 0,87 ?"}
+    C --> D{"score ≥ 0,8775 ?"}
     D -- oui --> E[Réponse de la FAQ]
     D -- non --> F["« Je ne sais pas »"]
     E --> G["TTS<br/>Edge TTS + cache"]
@@ -29,17 +29,17 @@ flowchart LR
 | Étape | Choix | Pourquoi |
 |---|---|---|
 | ASR | faster-whisper `small`, VAD, prompt avec le vocabulaire métier | Le prompt fait baisser de 40 % les erreurs sur les mots locaux (MTCN, Western Union, Wave) |
-| Recherche | `multilingual-e5-small`, index question + réponse, requête normalisée | Meilleur top1 et meilleure séparation FAQ / hors FAQ parmi 4 modèles comparés |
-| Seuil | 0,87, calibré par une fonction d'utilité | Une réponse fausse dite avec assurance coûte plus cher qu'un refus |
+| Recherche | `multilingual-e5-small`, index question officielle + reformulation + réponse, requête normalisée | Meilleur top1 et meilleure séparation FAQ / hors FAQ parmi 4 modèles comparés |
+| Seuil | 0,8775, calibré par une fonction d'utilité | Une réponse fausse dite avec assurance coûte plus cher qu'un refus |
 | TTS | Edge TTS (voix Denise) + cache des 32 messages possibles | Chaque requête coûte environ 1 s fixe ; les réponses étant fixes, le cache ramène le TTS à moins d'1 ms |
 
 ## Résultats (jeu de développement)
 
 | Mesure | Texte écrit | Audio (8 voix synthétiques) |
 |---|---|---|
-| Bonne question classée 1re (top1) | 82 % | 77 % |
+| Bonne question classée 1re (top1) | 81 % | 77 % |
 | Taux d'erreur sur les mots de l'ASR | — | 11 % (wolof : 37 %) |
-| Questions hors FAQ refusées | 13 / 15 | 13 / 15 |
+| Questions hors FAQ refusées | 14 / 15 | 14 / 15 |
 
 | Latence par question | GPU T4 (Colab) | CPU (PC portable) |
 |---|---|---|
@@ -125,7 +125,7 @@ Chaque choix a été mesuré avant d'être adopté, et les mesures sont versionn
 
 ## Qualité
 
-- Tests automatiques (pytest) : 69 tests, dont 57 rapides, lancés à chaque push
+- Tests automatiques (pytest) : 81 tests, dont 68 rapides, lancés à chaque push
   par GitHub Actions avec ruff (style).
 - Les tests qui chargent un modèle (marqueur `modele`) ou appellent Edge TTS
   (marqueur `reseau`) tournent en local ou sur Colab.

@@ -114,10 +114,19 @@ class MoteurRecherche:
         self.vecteurs_faq = self._encoder([self._texte_indexe(e) for e in faq])
 
     def _texte_indexe(self, entree: EntreeFAQ) -> str:
-        """Texte qui représente une entrée de la FAQ dans l'index."""
+        """Texte qui représente une entrée de la FAQ dans l'index.
+
+        La question officielle reste toujours indexée, même quand
+        `question_recherche` la reformule : un utilisateur peut la lire telle
+        qu'elle s'affiche. Sans elle, 5 questions officielles sur 30 lues mot
+        pour mot n'étaient plus retrouvées (n°1, 6, 9, 21 et 25).
+        """
+        morceaux = [entree.question]
+        if entree.question_recherche != entree.question:
+            morceaux.append(entree.question_recherche)
         if self.avec_reponse:
-            return f"{entree.question_recherche} {entree.reponse}"
-        return entree.question_recherche
+            morceaux.append(entree.reponse)
+        return " ".join(morceaux)
 
     def _encoder(self, textes: list[str]) -> np.ndarray:
         """Transforme des textes en vecteurs normalisés (longueur 1)."""

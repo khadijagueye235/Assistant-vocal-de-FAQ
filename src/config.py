@@ -75,12 +75,12 @@ EMBEDDING_PREFIXE = _texte("EMBEDDING_PREFIXE", "query: ")
 EMBEDDING_AVEC_REPONSE = _booleen("EMBEDDING_AVEC_REPONSE", True)
 # Sous ce score, l'assistant répond « je ne sais pas ».
 # Calibré par scripts/calibrer_seuil.py sur data/dev (JAMAIS sur le jeu de test).
-# 0,87 : au milieu du plateau d'utilité 0,865-0,875 (une erreur coûte le double
-# d'une bonne réponse), à 2 points du meilleur sur le dev audio, et volontairement
-# pas plus haut car les voix réelles font baisser les scores. Sur le dev texte :
-# 64/90 bonnes réponses, 17 refus à tort, 13/15 questions hors FAQ refusées.
-# Propre à e5-small : à recalibrer si le modèle change.
-SEUIL_SIMILARITE = _decimal("SEUIL_SIMILARITE", 0.87)
+# 0,8775 : au milieu du plateau d'utilité 0,875-0,88 commun aux deux jeux de dev
+# (une erreur coûte le double d'une bonne réponse), avec l'index qui contient la
+# question officielle. Dev texte : 60/90 bonnes, 8 fausses, 14/15 hors FAQ
+# refusées ; dev audio : 53/90 bonnes, 6 fausses. (Ancien index : 0,87.)
+# Propre à e5-small et au texte indexé : à recalibrer si l'un des deux change.
+SEUIL_SIMILARITE = _decimal("SEUIL_SIMILARITE", 0.8775)
 
 # --- TTS (Edge TTS) ---
 TTS_VOIX = _texte("TTS_VOIX", "fr-FR-DeniseNeural")

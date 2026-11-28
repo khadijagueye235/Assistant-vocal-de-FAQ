@@ -43,7 +43,7 @@ Les latences sont **brutes** : arrondir uniquement à l'affichage.
 
 - **Aucune parole détectée** : `transcription` vide, `id_question` à `None`,
   `reponse_texte` = « Je n'ai rien entendu… », qui est aussi lu à voix haute.
-- **Question hors FAQ** (score sous `SEUIL_SIMILARITE`, 0,87 par défaut) :
+- **Question hors FAQ** (score sous `SEUIL_SIMILARITE`, 0,8775 par défaut) :
   `id_question` et `question_trouvee` à `None`, `score` renseigné,
   `reponse_texte` = message « je ne sais pas » qui renvoie vers le service client.
 - **Synthèse vocale indisponible** (Edge TTS passe par Internet : réseau coupé,
@@ -56,7 +56,7 @@ Les latences sont **brutes** : arrondir uniquement à l'affichage.
 | Étape | État |
 |---|---|
 | ASR | Réel (faster-whisper + VAD) |
-| Recherche | Réelle (multilingual-e5-small, index question + réponse, seuil 0,87) |
+| Recherche | Réelle (multilingual-e5-small, index question officielle + reformulation + réponse, seuil 0,8775) |
 | TTS | Réel (Edge TTS, voix fr-FR-DeniseNeural), avec cache : environ 0,5 ms par réponse après `prechauffer()` (voir `docs/latence_tts.md`) |
 
 ## Exemple pour l'interface (C)

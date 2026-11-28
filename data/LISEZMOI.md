@@ -41,7 +41,11 @@ Règles :
 2. **Mesurer chaque modification** sur les deux jeux de dev (texte et audio)
    et **chercher les régressions**. Une reformulation trop large devient un
    « attracteur » qui capte les questions des autres.
-3. **Ne pas retoucher indéfiniment** : chaque retouche faite en regardant le
+3. **La question officielle reste indexée** à côté de `question_recherche`
+   (voir `src/search.py`) : un utilisateur peut lire mot pour mot la question
+   affichée. Le jeu de test a montré que, sans elle, 5 questions officielles
+   sur 30 n'étaient plus retrouvées.
+4. **Ne pas retoucher indéfiniment** : chaque retouche faite en regardant le
    dev rend les chiffres du dev plus optimistes. Seul le test de B tranche.
 
 Mesures de la passe actuelle (17 questions réécrites) : top1 sur le dev texte
