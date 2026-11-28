@@ -15,7 +15,7 @@ prechauffer()
 
 
 def traiter(audio):
-    """Appelée à chaque question. Renvoie 6 valeurs, dans l'ordre des sorties."""
+    """Appelée à chaque question. Renvoie 7 valeurs, dans l'ordre des sorties."""
     # Cas 1 : aucun audio envoyé.
     if audio is None:
         return (
@@ -25,6 +25,7 @@ def traiter(audio):
             "",
             None,
             "",
+            "aucun",
         )
 
     r = repondre(audio)
@@ -52,15 +53,21 @@ def traiter(audio):
     # Cas 5 : synthèse vocale indisponible (pas de réseau).
     if r.audio_reponse is None:
         statut += "\n\n🔈 *Réponse non lue : synthèse vocale indisponible (réseau ?).*"
+        fichier_audio = None
+        info_audio = "aucun fichier audio produit"
+    else:
+        # Fichier partagé (cache) : on le lit seulement, on ne le modifie jamais.
+        fichier_audio = str(r.audio_reponse)
+        info_audio = fichier_audio
 
     return (
         r.transcription or "—",
         r.question_trouvee or "—",
         statut,
         r.reponse_texte,
-        # Fichier partagé (cache) : on le lit seulement, on ne le modifie jamais.
-        str(r.audio_reponse) if r.audio_reponse else None,
+        fichier_audio,
         latences,
+        info_audio,
     )
 
 
@@ -82,17 +89,31 @@ with gr.Blocks(title="Assistant vocal de FAQ") as demo:
         with gr.Column():
             statut = gr.Markdown()
             reponse = gr.Textbox(label="Réponse", lines=4)
-            audio_sortie = gr.Audio(label="Réponse parlée (voix synthétique)")
+            audio_sortie = gr.Audio(
+                label="🔊 Réponse parlée (voix synthétique)",
+                type="filepath",
+                autoplay=True,
+                interactive=False,
+            )
 
     with gr.Accordion("Détails techniques", open=False):
         transcription = gr.Textbox(label="Transcription")
         question = gr.Textbox(label="Question retrouvée")
         latences = gr.Textbox(label="Latences")
+        info_audio = gr.Textbox(label="Fichier audio de la réponse")
 
     bouton.click(
         traiter,
         inputs=entree,
-        outputs=[transcription, question, statut, reponse, audio_sortie, latences],
+        outputs=[
+            transcription,
+            question,
+            statut,
+            reponse,
+            audio_sortie,
+            latences,
+            info_audio,
+        ],
     )
 
 if __name__ == "__main__":
