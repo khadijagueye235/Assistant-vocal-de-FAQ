@@ -33,7 +33,39 @@ flowchart LR
 | Seuil | 0,8775, calibré par une fonction d'utilité | Une réponse fausse dite avec assurance coûte plus cher qu'un refus |
 | TTS | Edge TTS (voix Denise) + cache des 32 messages possibles | Chaque requête coûte environ 1 s fixe ; les réponses étant fixes, le cache ramène le TTS à moins d'1 ms |
 
-## Résultats (jeu de développement)
+## Résultats sur le jeu de test (voix réelles)
+
+35 questions enregistrées par 6 personnes extérieures au groupe, avec leur
+accord : les 30 questions de la FAQ et 5 questions hors FAQ. Ce jeu n'a servi
+à aucun réglage ; il a été mesuré une seule fois, sur GPU T4
+(`scripts/mesurer_test.py`).
+
+| Mesure | Mesure officielle (en aveugle) | Après correction (indicatif) |
+|---|---|---|
+| Questions de la FAQ bien répondues | **18 / 30 (60 %)** | 21 / 30 (70 %) |
+| Bonne question classée 1re, avant le seuil | 21 / 30 | 25 / 30 |
+| Réponses fausses données avec assurance | 4 / 35 | 1 / 35 |
+| Questions hors FAQ refusées | 5 / 5 | 5 / 5 |
+| Latence totale, médiane / p95 | 0,36 s / 0,50 s | 0,35 s / 0,48 s |
+
+- **Le chiffre de référence est 60 %.** Avec 30 questions, une question vaut
+  3,3 points : l'intervalle de confiance à 95 % va de 42 % à 75 %.
+- **Les 12 échecs ont été analysés un par un** (`results/cas_d_echec.csv`) :
+  10 viennent de l'ASR (5 phrases inintelligibles, 5 mots clés mal transcrits,
+  par exemple « documents » devenu « équipements »), 2 de la recherche.
+- **Ces 2 échecs de recherche ont révélé un défaut** : des questions officielles
+  lues mot pour mot n'étaient pas retrouvées, parce que l'index ne contenait plus
+  leur texte depuis la réécriture de `question_recherche`. La correction (indexer
+  aussi la question officielle) a été validée sur le jeu de **dev**, avec un seuil
+  recalibré sur le dev (0,8775). Repasser ensuite le jeu de test donne 70 %, mais
+  ce chiffre est **indicatif** : la correction a été décidée après avoir vu les
+  échecs du test, qui n'est donc plus neutre.
+- **Le seuil protège bien** : aucune question hors FAQ n'a reçu de réponse
+  (meilleur score 0,857). Trois refus ont pourtant la bonne question en 1re
+  position, à quelques millièmes sous le seuil ; on ne l'a pas baissé pour
+  autant, ce serait régler le système sur le test.
+
+## Résultats sur le jeu de développement
 
 | Mesure | Texte écrit | Audio (8 voix synthétiques) |
 |---|---|---|
@@ -48,10 +80,9 @@ flowchart LR
 | TTS (cache) | < 1 ms | < 1 ms |
 
 Ces chiffres viennent du jeu de **développement**, celui sur lequel le système a
-été réglé : ils sont optimistes. La mesure de référence se fait sur un jeu de
-test séparé de 30 questions enregistrées par des personnes extérieures
-(`data/audio_test/`), jamais utilisé pour le réglage.
-<!-- C : ajouter ici les résultats du jeu de test (taux de bonnes réponses, latences médiane et p95). -->
+été réglé : ils sont optimistes. L'écart avec le jeu de test (77 % contre 70 %
+de bonnes questions classées 1res) vient surtout des vraies voix, plus
+difficiles à transcrire que les voix synthétiques.
 
 ## Démarrer
 
@@ -110,6 +141,9 @@ Chaque choix a été mesuré avant d'être adopté, et les mesures sont versionn
   leurs voisines, en cherchant systématiquement les régressions (`data/LISEZMOI.md`).
 - **TTS phrase par phrase** : étudié, puis écarté au profit d'un cache, chiffres
   à l'appui ([docs/latence_tts.md](docs/latence_tts.md)).
+- **Jeu de test** : manifeste vérifié avant la mesure, une seule mesure par audio
+  (le script refuse d'écraser un résultat), analyse de chaque échec. Il a révélé
+  un défaut d'index que le jeu de dev ne pouvait pas voir.
 
 ## Limites connues
 
@@ -118,8 +152,16 @@ Chaque choix a été mesuré avant d'être adopté, et les mesures sont versionn
   L'assistant les refuse le plus souvent plutôt que de mal répondre.
 - **Questions proches dans la FAQ** : « retirer de l'argent » (n°23) et
   « documents pour le retrait » (n°30) restent difficiles à distinguer.
-- **Voix synthétiques** : le jeu de dev audio articule mieux qu'un humain ;
-  seul le jeu de test enregistré par de vraies personnes fait foi.
+- **Vraies voix** : l'ASR cause 10 des 12 échecs du jeu de test. Un modèle
+  Whisper plus grand (`medium`) serait la piste suivante, au prix de la latence.
+- **Jeu de test** : petit (30 questions de la FAQ, 6 locuteurs, dont un qui en
+  a enregistré 10) ; plusieurs personnes ont lu la question officielle au lieu
+  de la reformuler, ce qui mesure moins la robustesse aux reformulations que
+  prévu. Faute de transcription de référence écrite à l'écoute, le taux
+  d'erreur de l'ASR n'est pas mesuré sur ce jeu et les causes des échecs sont
+  déduites des transcriptions.
+- **Seuil serré** : sur de vraies voix, les bonnes réponses et les refus se
+  jouent à quelques millièmes autour de 0,8775.
 - Le TTS nécessite une connexion Internet. Sans réseau, la réponse s'affiche
   sans voix.
 
@@ -135,7 +177,7 @@ Chaque choix a été mesuré avant d'être adopté, et les mesures sont versionn
 | Rôle | Responsabilité |
 |---|---|
 | A | Pipeline : ASR, recherche, TTS, évaluation sur le jeu de dev |
-| B | Données et mesures : FAQ, jeu de test oral, mesures finales |
+| B | Données et mesures : FAQ, jeu de test oral (35 audios), mesures finales, analyse des échecs |
 | C | Interface Gradio et documentation |
 <!-- Ajouter les noms. -->
 

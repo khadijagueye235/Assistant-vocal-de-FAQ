@@ -1,6 +1,6 @@
 # Jeu de test oral
 
-30 questions posées à voix haute par des personnes **extérieures au groupe**,
+35 questions posées à voix haute par des personnes **extérieures au groupe**,
 avec leur accord. Ce jeu sert **uniquement à mesurer**, jamais à régler
 le système (ni le seuil, ni le prompt, ni le choix des modèles).
 
@@ -22,6 +22,35 @@ Seul `manifeste.csv` est versionné.
 | `date_enregistrement` | Format AAAA-MM-JJ | `2026-11-28` |
 | `transcription_reference` | Ce qui est **réellement dit**, écrit à l'écoute avant toute mesure (sert à calculer le taux d'erreur de l'ASR) | `euh comment je sais si mon argent est arrivé` |
 | `particularites` | Ce qui rend la question difficile, séparé par `;` | `hésitation;wolof;bruit` |
+
+## Composition du jeu
+
+| Locuteur | Audios | Contenu |
+|---|---|---|
+| L01, L02, L04, L05 | 5 chacun | Questions de la FAQ |
+| L03 | 10 | Questions de la FAQ |
+| L06 | 5 | Questions hors FAQ (`q31` à `q35`) |
+
+Les 30 questions de la FAQ sont chacune posées une fois. Les noms suivent la
+convention `qXX_LYY` : `XX` est l'`id` de la question (au-delà de 30 : hors
+FAQ), `LYY` le locuteur. Un test vérifie que le manifeste respecte ces noms.
+
+## Mesurer
+
+```bash
+python -m scripts.mesurer_test --dossier CHEMIN/VERS/LES/AUDIOS
+```
+
+Le script vérifie le manifeste et la présence des audios avant de charger les
+modèles, puis écrit `results/resultats_test.csv`. Il refuse d'écraser un
+résultat existant : chaque audio ne se mesure qu'une fois (`--ajouter` mesure
+seulement les audios nouveaux du manifeste).
+
+| Fichier | Contenu |
+|---|---|
+| `results/resultats_test.csv` | Mesure officielle, en aveugle |
+| `results/cas_d_echec.csv` | Cause probable de chacun de ses 12 échecs |
+| `results/resultats_test_apres_correction.csv` | Passage indicatif après la correction de l'index (jeu déjà vu) |
 
 ## Consignes d'enregistrement
 
