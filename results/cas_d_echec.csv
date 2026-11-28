@@ -1,0 +1,13 @@
+fichier,locuteur,id_question_attendue,id_question,id_top1,score,issue,transcription,cause,explication
+q01_L01.m4a.mp4,L01,1.0,4.0,4,0.8923099040985107,fausse,Comment dois-je faire pour envahir de l'argent en ligne ?,asr_mot_cle,« envoyer » transcrit « envahir » ; la phrase est sinon la question officielle n°1
+q02_L02.m4a.mp4,L02,2.0,,19,0.8466486930847168,refus,C'est le cap et le rémonat à Akadavali.,asr_inintelligible,transcription sans rapport avec la question ; à vérifier à l'écoute (wolof ? bruit ?)
+q06_L04.m4a.mp4,L04,6.0,7.0,7,0.8995640277862549,fausse,Comment puisse-tu avoir si mon transfert en ligne a été accepté ?,asr_mot_cle,« puis-je savoir » transcrit « puisse-tu avoir » ; bascule vers la voisine n°7 (reçu / accepté)
+q09_L04.m4a.mp4,L04,9.0,1.0,1,0.9117907285690308,fausse,Comment puis-je vérifier mon profil pour commencer à envoyer de l'argent en ligne?,recherche,"transcription exacte de la question officielle, mais l'index ne contient plus le texte officiel"
+q12_L02.m4a.mp4,L02,12.0,,23,0.8342897295951843,refus,"C'est pour ça que tu as mis le progrès, c'est pour ça que tu as mis le progrès.",asr_inintelligible,transcription sans rapport avec la question ; à vérifier à l'écoute
+q13_L03.m4a.mp4,L03,13.0,,13,0.8561968803405762,refus,Des frissons d'une facture et de science qui résoudent les situations de Western Union.,asr_inintelligible,transcription très dégradée ; la bonne question reste 1re mais sous le seuil
+q18_L03.m4a.mp4,L03,18.0,,18,0.8664023280143738,refus,Comment envoyer de la chambre vers un téléphone portable ?,asr_mot_cle,"« argent » transcrit « chambre » ; bonne 1re candidate, score sous le seuil"
+q21_L01.m4a.mp4,L01,21.0,,24,0.8659014105796814,refus,Quelle est la devise utilisée pour le paiement ?,recherche,"transcription exacte de la question officielle, mais l'index ne contient plus le texte officiel"
+q23_L03.m4a.mp4,L03,23.0,,23,0.8644882440567017,refus,Comment plus rétirez mon argent ?,asr_mot_cle,"« puis-je retirer » transcrit « plus rétirez » ; bonne 1re candidate, score sous le seuil"
+q25_L05.m4a.mp4,L05,25.0,23.0,23,0.8765215873718262,fausse,Ou comment on a jampé les transferts d'argent effectués par l'Australian.,asr_inintelligible,« agent paie » et « Western Union » méconnaissables ; réponse fausse donnée avec assurance
+q28_L03.m4a.mp4,L03,28.0,,24,0.8471177816390991,refus,"Et comme en grise mort, dans un point de vente ou esterno-union.",asr_inintelligible,"« Western Union » transcrit « esterno-union », phrase dégradée"
+q30_L05.m4a.mp4,L05,30.0,,4,0.8639829158782959,refus,Les équipements sont acceptés pour le retraite d'argent au Sénégal.,asr_mot_cle,"« documents » transcrit « équipements », le mot qui distingue la n°30 de la n°23"
