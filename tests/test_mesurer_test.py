@@ -20,8 +20,9 @@ def test_le_manifeste_versionne_est_valide_et_coherent_avec_les_noms():
     assert lignes, "manifeste vide"
     for lg in lignes:
         numero = re.match(r"q(\d+)_", lg["fichier"])
-        if numero:  # convention de nommage : qXX_LYY
-            assert lg["attendu"] == int(numero.group(1)), lg["fichier"]
+        if numero:  # convention de nommage : qXX_LYY, XX > 30 = question hors FAQ
+            n = int(numero.group(1))
+            assert lg["attendu"] == (n if n <= 30 else None), lg["fichier"]
         assert re.fullmatch(r"L\d+", lg["locuteur"]), "identifiant anonyme attendu"
 
 
