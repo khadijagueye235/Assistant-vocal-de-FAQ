@@ -29,11 +29,11 @@ def traiter(audio):
         )
 
     r = repondre(audio)
-    l = r.latences
+    lat = r.latences
 
     latences = (
-        f"ASR {l.asr_s:.2f} s · recherche {l.recherche_s * 1000:.0f} ms · "
-        f"TTS {l.tts_s:.2f} s · total {l.total_s:.2f} s"
+        f"ASR {lat.asr_s:.2f} s · recherche {lat.recherche_s * 1000:.0f} ms · "
+        f"TTS {lat.tts_s:.2f} s · total {lat.total_s:.2f} s"
     )
 
     # Cas 2 : aucune parole détectée.
@@ -119,3 +119,4 @@ with gr.Blocks(title="Assistant vocal de FAQ") as demo:
 if __name__ == "__main__":
     # share=True : lien public valable 72 h, à ne partager qu'avec le groupe et le jury.
     demo.launch(share=True)
+    
