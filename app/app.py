@@ -1,4 +1,5 @@
 """Interface Gradio de l'assistant vocal de FAQ (rôle C)."""
+
 import sys
 from pathlib import Path
 
