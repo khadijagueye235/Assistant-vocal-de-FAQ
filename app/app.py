@@ -119,4 +119,3 @@ with gr.Blocks(title="Assistant vocal de FAQ") as demo:
 if __name__ == "__main__":
     # share=True : lien public valable 72 h, à ne partager qu'avec le groupe et le jury.
     demo.launch(share=True)
-    
