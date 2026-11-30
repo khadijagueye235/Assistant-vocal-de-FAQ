@@ -8,7 +8,8 @@ On pose une question **à l'oral** sur les transferts d'argent au Sénégal.
 L'assistant la transcrit, retrouve la question la plus proche dans une FAQ de
 30 entrées (tirée des pages publiques de Western Union) et lit la réponse à voix
 haute. S'il n'est pas assez sûr de lui, il dit « je ne sais pas » et renvoie
-vers le service client plutôt que d'inventer.
+vers le service client plutôt que d'inventer. Une interface web (Gradio)
+permet de l'essayer au micro, sur ordinateur ou sur téléphone.
 
 Projet du cours *IA Voix et Vidéo*. Il n'est pas affilié à Western Union.
 
@@ -16,7 +17,7 @@ Projet du cours *IA Voix et Vidéo*. Il n'est pas affilié à Western Union.
 
 ```mermaid
 flowchart LR
-    A[Question orale] --> B["ASR<br/>faster-whisper small<br/>+ VAD + vocabulaire métier"]
+    A["Question orale<br/>interface Gradio"] --> B["ASR<br/>faster-whisper small<br/>+ VAD + vocabulaire métier"]
     B --> C["Recherche<br/>embeddings multilingual-e5-small<br/>similarité cosinus"]
     C --> D{"score ≥ 0,8775 ?"}
     D -- oui --> E[Réponse de la FAQ]
@@ -32,6 +33,7 @@ flowchart LR
 | Recherche | `multilingual-e5-small`, index question officielle + reformulation + réponse, requête normalisée | Meilleur top1 et meilleure séparation FAQ / hors FAQ parmi 4 modèles comparés |
 | Seuil | 0,8775, calibré par une fonction d'utilité | Une réponse fausse dite avec assurance coûte plus cher qu'un refus |
 | TTS | Edge TTS (voix Denise) + cache des 32 messages possibles | Chaque requête coûte environ 1 s fixe ; les réponses étant fixes, le cache ramène le TTS à moins d'1 ms |
+| Interface | Gradio : micro ou fichier, réponse écrite et parlée | Lien public depuis Colab, utilisable sur téléphone ; chaque cas (refus, silence, voix indisponible) est affiché clairement |
 
 ## Résultats sur le jeu de test (voix réelles)
 
