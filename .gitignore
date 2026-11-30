@@ -2,6 +2,8 @@
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+# Cache local de Gradio (certificat du lien public).
+.gradio/
 .env
 
 # Audio : jamais versionné (voix de personnes réelles = données personnelles).

@@ -127,7 +127,8 @@ personnes qui testent.
 
 Essais manuels de l'interface (micro, fichier, silence, hors FAQ) :
 [docs/tests_interface.md](docs/tests_interface.md).
-<!-- Capture d'écran : docs/interface.png -->
+
+![Interface de l'assistant vocal de FAQ](docs/interface.png)
 
 ## Structure
 
@@ -199,12 +200,11 @@ Chaque choix a été mesuré avant d'être adopté, et les mesures sont versionn
 
 ## Équipe
 
-| Rôle | Responsabilité |
-|---|---|
-| A | Pipeline : ASR, recherche, TTS, évaluation sur le jeu de dev |
-| B | Données et mesures : FAQ, jeu de test oral (35 audios), mesures finales, analyse des échecs |
-| C | Interface Gradio, essais de l'interface, documentation |
-<!-- Ajouter les noms. -->
+| Rôle | Membre | Responsabilité |
+|---|---|---|
+| A | Cheikh A. T. Ciss | Pipeline : ASR, recherche, TTS, évaluation sur le jeu de dev |
+| B | Rokhaya C. Diouf | Données et mesures : FAQ, jeu de test oral (35 audios), mesures finales, analyse des échecs |
+| C | Khadidiatou Gueye | Interface Gradio, essais de l'interface, documentation |
 
 ## Licence
 

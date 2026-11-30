@@ -14,6 +14,6 @@
 | 8 | Jeu de test oral (35 audios) | B | ✅ 30 questions de la FAQ + 5 hors FAQ, 6 locuteurs, consentement recueilli ; audios sur le Drive | `data/audio_test/manifeste.csv` |
 | 9 | Mesures (taux, latences) | B | ✅ 18/30 bonnes (60 %), 5/5 hors FAQ refusées, 0,36 s médian sur GPU ; indicatif après correction : 21/30 | `scripts/mesurer_test.py`, `results/resultats_test*.csv` |
 | 10 | Analyse des échecs | A + B | ✅ 10 échecs ASR sur 12, 2 de recherche (défaut d'index corrigé) | `results/cas_d_echec.csv` |
-| 11 | README, fiche technique, support | C | 🟡 README de base, licence, CI et notebook Colab posés par A ; résultats du test ajoutés par B, interface documentée par C ; reste : capture d'écran et noms | `README.md`, `docs/` |
+| 11 | README, fiche technique, support | C | ✅ README complet (résultats du test, interface, capture d'écran, équipe), licence, CI, notebook Colab | `README.md`, `docs/` |
 
 **Légende :** ✅ fait · 🟡 en cours · ⬜ à faire
