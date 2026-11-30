@@ -86,7 +86,9 @@ difficiles à transcrire que les voix synthétiques.
 
 ## Démarrer
 
-**Le plus simple :** le bouton *Ouvrir dans Colab* ci-dessus (choisir un GPU T4).
+**Le plus simple :** le bouton *Ouvrir dans Colab* ci-dessus (choisir un GPU T4),
+puis la section *6. Lancer l'interface* du notebook : elle affiche un lien
+public `gradio.live` qu'on peut ouvrir sur ordinateur ou sur téléphone.
 
 **En local** (Python 3.10 ou plus, [ffmpeg](https://ffmpeg.org/) installé) :
 
@@ -106,7 +108,24 @@ print(r.transcription, r.id_question, r.reponse_texte, r.latences)
 ```
 
 Le contrat complet de `repondre()` est dans [docs/contrat_repondre.md](docs/contrat_repondre.md).
-<!-- C : ajouter ici le lancement de l'interface Gradio. -->
+
+### Interface
+
+```bash
+python app/app.py   # environ 20 s de chargement, puis un lien local et un lien public
+```
+
+On pose sa question au micro ou avec un fichier audio, et l'assistant affiche
+puis lit la réponse. L'interface montre clairement les cas « je ne sais pas »,
+« rien entendu » et « voix indisponible » (la réponse écrite reste affichée),
+liste les 30 questions connues et donne, dans un volet replié, la
+transcription, le score et les latences. Aucun enregistrement n'est conservé
+par le projet. Le lien public dure 72 h au plus : ne le partager qu'avec les
+personnes qui testent.
+
+Essais manuels de l'interface (micro, fichier, silence, hors FAQ) :
+[docs/tests_interface.md](docs/tests_interface.md).
+<!-- Capture d'écran : docs/interface.png -->
 
 ## Structure
 
@@ -117,12 +136,13 @@ src/
   search.py      texte -> question de la FAQ (embeddings)
   tts.py         texte -> audio (Edge TTS + cache)
   pipeline.py    repondre() : assemble les trois étapes, mesure les latences
+app/app.py       interface Gradio
 scripts/         comparaison des modèles, calibration du seuil, jeu de dev audio
 data/            FAQ, jeux de développement et de test (voir data/LISEZMOI.md)
 results/         résultats des évaluations (CSV)
 notebooks/       démonstration Colab
 tests/           tests automatiques (pytest)
-docs/            contrat de repondre(), étude de latence du TTS
+docs/            contrat de repondre(), étude de latence du TTS, essais de l'interface
 ```
 
 ## Démarche
@@ -162,12 +182,15 @@ Chaque choix a été mesuré avant d'être adopté, et les mesures sont versionn
   déduites des transcriptions.
 - **Seuil serré** : sur de vraies voix, les bonnes réponses et les refus se
   jouent à quelques millièmes autour de 0,8775.
+- **Hors FAQ proche du domaine** : lors des essais de l'interface, « ouvrir un
+  compte bancaire » a reçu la réponse sur l'envoi en ligne. Les questions qui
+  partagent beaucoup de mots avec la FAQ restent le cas le plus risqué.
 - Le TTS nécessite une connexion Internet. Sans réseau, la réponse s'affiche
   sans voix.
 
 ## Qualité
 
-- Tests automatiques (pytest) : 81 tests, dont 68 rapides, lancés à chaque push
+- Tests automatiques (pytest) : 87 tests, dont 74 rapides, lancés à chaque push
   par GitHub Actions avec ruff (style).
 - Les tests qui chargent un modèle (marqueur `modele`) ou appellent Edge TTS
   (marqueur `reseau`) tournent en local ou sur Colab.
@@ -178,7 +201,7 @@ Chaque choix a été mesuré avant d'être adopté, et les mesures sont versionn
 |---|---|
 | A | Pipeline : ASR, recherche, TTS, évaluation sur le jeu de dev |
 | B | Données et mesures : FAQ, jeu de test oral (35 audios), mesures finales, analyse des échecs |
-| C | Interface Gradio et documentation |
+| C | Interface Gradio, essais de l'interface, documentation |
 <!-- Ajouter les noms. -->
 
 ## Licence

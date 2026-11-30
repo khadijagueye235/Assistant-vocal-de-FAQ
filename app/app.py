@@ -1,4 +1,5 @@
 """Interface Gradio de l'assistant vocal de FAQ (rôle C)."""
+
 import sys
 from pathlib import Path
 
@@ -9,9 +10,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import gradio as gr
 
 from src.pipeline import prechauffer, repondre
+from src.search import charger_faq
 
-# Une seule fois, au démarrage (~20 s) : jamais dans traiter().
-prechauffer()
+# Les 30 questions officielles, affichées pour guider l'utilisateur : une
+# question lue telle qu'elle est affichée est bien reconnue.
+QUESTIONS_FAQ = "\n".join(f"{e.id}. {e.question}" for e in charger_faq())
 
 
 def traiter(audio):
@@ -96,6 +99,9 @@ with gr.Blocks(title="Assistant vocal de FAQ") as demo:
                 interactive=False,
             )
 
+    with gr.Accordion("Les 30 questions que je connais", open=False):
+        gr.Markdown(QUESTIONS_FAQ)
+
     with gr.Accordion("Détails techniques", open=False):
         transcription = gr.Textbox(label="Transcription")
         question = gr.Textbox(label="Question retrouvée")
@@ -117,6 +123,8 @@ with gr.Blocks(title="Assistant vocal de FAQ") as demo:
     )
 
 if __name__ == "__main__":
+    # Une seule fois, au démarrage (~20 s) : jamais dans traiter(). Placé ici et non
+    # à l'import, pour que les tests puissent importer l'interface sans les modèles.
+    prechauffer()
     # share=True : lien public valable 72 h, à ne partager qu'avec le groupe et le jury.
     demo.launch(share=True)
-    
